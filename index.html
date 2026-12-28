@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr" data-renk="sut">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-src https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Ayzada Beauty Art | Çayyolu Türkkonut Güzellik Merkezi</title>
+<meta name="description" content="Çayyolu Türkkonut'ta manikür, pedikür, kalıcı oje, protez tırnak, kaş, cilt bakımı ve lazer epilasyon. Hizmetinizi seçin, randevu talebinizi WhatsApp'tan gönderin.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F1F3F3">
+<meta property="og:title" content="Ayzada Beauty Art">
+<meta property="og:description" content="Çayyolu Türkkonut güzellik merkezi. Hizmetinizi seçin, randevu isteyin.">
+<meta property="og:image" content="https://ipekyolumedia.github.io/ayzada-beauty-art/img/og.jpg">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <a class="marka" href="#bas">Ayzada <span>Beauty Art</span></a>
+  <nav aria-label="Ana menü"><a href="#hizmetler">Hizmetler</a><a href="#isler">İşler</a><a href="#yorumlar">Yorumlar</a><a href="#ulasim">Ulaşım</a></nav>
+  <a class="ust-randevum" id="ustRandevum" href="#randevum" hidden>Randevum</a>
+</header>
+
+<main id="icerik">
+<section class="acilis" id="bas">
+  <div class="acilis-yazi">
+    <h1>Ayzada <span>Beauty Art</span></h1>
+    <p class="acilis-cumle">Çayyolu Türkkonut’ta tırnak, kaş, cilt bakımı ve epilasyon.</p>
+    <a class="dugme" href="#randevu">Randevu al</a>
+    <ul class="baglar">
+      <li><a href="https://wa.me/905528932988" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="tel:+905528932988">0552 893 29 88</a></li>
+      <li><a href="https://www.instagram.com/ayzadabeautyartt/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=39.8296272,32.6616904" target="_blank" rel="noopener">Yol tarifi</a></li>
+    </ul>
+  </div>
+  <div class="kare" id="kare"><img src="img/sut.webp" srcset="img/sut-k.webp 640w, img/sut.webp 1200w" sizes="(min-width:900px) 52vw, 100vw" width="1200" height="1500" alt="Süt beyazı oje ve ince gümüş çizgili tırnaklar" fetchpriority="high"></div>
+  <fieldset class="kartela" id="kartela"><legend>Rengini seç</legend></fieldset>
+</section>
+
+<section class="bolum hizmetler" id="hizmetler">
+  <div class="bolum-bas"><h2>Bugün ne yaptırmak istersiniz?</h2><p>İstediğiniz kadar hizmet işaretleyin, randevuya birlikte aktaralım.</p></div>
+  <div class="hizmet-izgara">
+    <div class="bolgeler" id="bolgeler" role="group" aria-label="Bölge seçin"></div>
+    <ul class="hizmet-liste" id="hizmetListe"></ul>
+    <aside class="secilen" aria-live="polite"><h3>Seçtikleriniz</h3><div id="secilen"></div></aside>
+  </div>
+</section>
+
+<section class="bolum isler" id="isler">
+  <div class="bolum-bas"><h2>Salondan kareler</h2><p>Salonun Instagram ve Google sayfalarından. Büyütmek için dokunun.</p></div>
+  <div class="galeri" id="galeri"></div>
+</section>
+
+<section class="randevu" id="randevu">
+  <div class="randevu-ic">
+    <div class="randevu-bas"><h2>Randevu isteyin</h2><p>Talebiniz WhatsApp’tan salona gider. Gün ve saat, salon onaylayınca kesinleşir.</p>
+      <ol class="adimlar" id="adimlar"><li>Hizmet</li><li>Gün ve saat</li><li>Bilgileriniz</li><li>Özet</li></ol></div>
+    <form id="form" novalidate>
+      <div class="adim" data-adim="0"><h3 tabindex="-1">Hangi hizmetler?</h3><div class="etiketler" id="formHizmet"></div></div>
+      <div class="adim" data-adim="1" hidden><h3 tabindex="-1">Size uygun gün ve saat aralığı</h3>
+        <div class="gunler" id="gunler" role="group" aria-label="Gün"></div>
+        <div class="etiketler araliklar" id="araliklar" role="group" aria-label="Saat aralığı"></div>
+        <details id="altKutu"><summary>Alternatif gün ekle <span>(isteğe bağlı)</span></summary>
+          <div class="iki"><label>Gün<input type="date" id="altGun"></label><label>Saat aralığı<select id="altAralik"><option value="">Seçin</option></select></label></div></details></div>
+      <div class="adim" data-adim="2" hidden><h3 tabindex="-1">Size nasıl ulaşalım?</h3>
+        <div class="iki"><label>Ad soyad<input id="ad" autocomplete="name" maxlength="60"></label>
+        <label>Telefon<input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="05xx xxx xx xx"></label></div>
+        <label>Not <span>(isteğe bağlı)</span><textarea id="not" rows="3" maxlength="300" placeholder="Ör. nail art için bir fikrim var"></textarea></label>
+        <p class="kucuk">Lütfen sağlık bilgisi yazmayın. Gerekiyorsa salonda konuşulur.</p></div>
+      <div class="adim" data-adim="3" hidden><h3 tabindex="-1">Talebinizin özeti</h3><dl class="ozet" id="ozet"></dl>
+        <label class="onay"><input type="checkbox" id="kvkk"><span><button type="button" class="metin" data-ac="kvkkMetin">Aydınlatma metnini</button> okudum.</span></label></div>
+      <p class="hata" id="hata" role="alert"></p>
+      <div class="form-alt"><button type="button" class="dugme sade" id="geri" hidden>Geri</button><button type="submit" class="dugme" id="ileri">Devam</button></div>
+    </form>
+  </div>
+  <div class="randevum" id="randevum" hidden><h3>Randevum</h3><p class="kucuk">Talepleriniz yalnızca bu cihazda saklanır.</p><div id="randevumListe"></div></div>
+</section>
+
+<section class="bolum yorumlar" id="yorumlar">
+  <div class="bolum-bas"><h2>4,9 <span>/ 5</span></h2><p>Google’da 68 yorumun ortalaması, 28 Aralık 2026.</p></div>
+  <div class="yorum-serit" id="yorumSerit" tabindex="0" role="region" aria-label="Google yorumları"></div>
+  <div class="yorum-alt"><a class="ok-bag" href="https://www.google.com/maps/place/AIZADA+BEAUTYART/@39.8296272,32.6616904,17z/data=!4m8!3m7!1s0x14d33f59e97cd9d5:0x4d8f133e003bd9c3!8m2!3d39.8296272!4d32.6616904!9m1!1b1!16s%2Fg%2F11tf3j38qq?hl=tr" target="_blank" rel="noopener">Tüm yorumları Google’da okuyun</a>
+  <div class="yon"><button type="button" id="yOnce" aria-label="Önceki yorum">←</button><button type="button" id="ySonra" aria-label="Sonraki yorum">→</button></div></div>
+</section>
+
+<section class="bolum ulasim" id="ulasim">
+  <div><h2>Açilla AVM’de</h2>
+    <address>Dodurga, Açilla AVM No: 13/5<br>İç Kapı No: 17, 06810 Çankaya/Ankara</address>
+    <p>Her gün 09:00–21:30 <span class="kucuk">(Google kaydına göre)</span></p>
+    <p class="ulasim-bag"><a class="ok-bag" href="https://www.google.com/maps/dir/?api=1&amp;destination=39.8296272,32.6616904" target="_blank" rel="noopener">Yol tarifi al</a><a class="ok-bag" href="tel:+905528932988">0552 893 29 88</a></p></div>
+  <div class="harita" id="harita"><button type="button" class="dugme sade" id="haritaAc">Haritayı göster</button><p class="kucuk">Açınca Google Haritalar yüklenir.</p></div>
+</section>
+</main>
+
+<footer><p class="marka">Ayzada <span>Beauty Art</span></p>
+  <p><a href="https://www.instagram.com/ayzadabeautyartt/" target="_blank" rel="noopener">@ayzadabeautyartt</a> <button type="button" class="metin" data-ac="kvkkMetin">Aydınlatma metni</button></p>
+  <p class="imza"><a href="https://www.ipekyolumedia.com" target="_blank" rel="noopener">Tasarım: İpekyolu Media</a></p></footer>
+
+<a class="sabit" id="sabit" href="#randevu">Randevu al</a>
+
+<dialog id="kvkkMetin" aria-labelledby="kvkkB"><h2 id="kvkkB">Aydınlatma metni</h2>
+  <p>Veri sorumlusu Ayzada Beauty Art’tır (Dodurga, Açilla AVM No: 13/5 İç Kapı No: 17, Çankaya/Ankara).</p>
+  <p>Formdaki ad, telefon, hizmet, gün ve not bilgisi yalnızca randevunuzu planlamak için kullanılır. İşlemenin hukuki sebebi, randevu ilişkisinin kurulması ve yürütülmesidir (KVKK m. 5/2-c).</p>
+  <p>Bu site bilgilerinizi bir sunucuya kaydetmez. Talep, siz gönderdiğinizde WhatsApp üzerinden salona ulaşır; WhatsApp’ın kendi koşulları geçerlidir ve sunucuları yurt dışında olabilir. Bir kopyası bu cihazdaki “Randevum” bölümünde durur, istediğinizde silebilirsiniz.</p>
+  <p>KVKK m. 11 kapsamındaki haklarınız (bilgi alma, düzeltme, silme ve diğerleri) için 0552 893 29 88 numarasından salona ulaşabilirsiniz.</p>
+  <button type="button" class="dugme" data-kapat>Kapat</button></dialog>
+<dialog id="buyuk" class="buyuk" aria-label="Fotoğraf"><img alt=""><div class="buyuk-alt"><button type="button" id="bOnce" aria-label="Önceki fotoğraf">←</button><p></p><button type="button" id="bSonra" aria-label="Sonraki fotoğraf">→</button><button type="button" data-kapat>Kapat</button></div></dialog>
+<script src="js/ortak.js" defer></script><script src="js/site.js" defer></script>
+</body></html>

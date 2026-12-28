@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#15181A">
+<title>Salon Defteri</title>
+<link rel="icon" href="../img/ikon.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="defter.css">
+</head>
+<body>
+<header><h1>Salon Defteri</h1><button type="button" class="ana" id="yeni">Randevu ekle</button></header>
+<p class="ornek-serit" id="ornekSerit" hidden><b>ÖRNEK VERİ</b> Bunlar gerçek müşteri değil. <button type="button" id="ornekSil">Örnekleri temizle</button></p>
+<p class="yedek-serit" id="yedekSerit" hidden><span></span> <button type="button" id="yedekHizli">Yedek indir</button></p>
+<nav id="sekmeler" aria-label="Defter bölümleri"><button type="button" data-s="ajanda">Ajanda</button><button type="button" data-s="bakim">Bakım zamanı <b id="bakimSayi"></b></button><button type="button" data-s="ayar">Yedek ve ayarlar</button></nav>
+<main>
+<section id="ajanda">
+  <div class="gunbas"><button type="button" id="geriGun" aria-label="Önceki">←</button><h2 id="gunAd" aria-live="polite"></h2><button type="button" id="ileriGun" aria-label="Sonraki">→</button></div>
+  <div class="gorunum"><button type="button" data-g="gun">Gün</button><button type="button" data-g="hafta">Hafta</button><button type="button" id="bugunGit">Bugüne dön</button></div>
+  <div class="serit" id="serit"></div>
+  <div id="yarin"></div>
+  <div id="liste"></div>
+</section>
+<section id="bakim" hidden><h2>Bakım zamanı gelenler</h2><p>Gün aralığını siz belirlersiniz. Liste, en son yapılan işlemden bu yana geçen güne bakar.</p><div id="bakimListe"></div>
+  <details id="araKutu"><summary>Hizmet aralıklarını ayarla</summary><p>Kaç günde bir tekrarlandığını yazın. Boş bırakılan hizmet listeye girmez.</p><div class="aralar" id="aralar"></div></details>
+  <p class="bilgi">Hatırlatmayı yalnızca bunu isteyen müşterilere gönderin. Tanıtım mesajları için önceden onay almak gerekir.</p></section>
+<section id="ayar" hidden><h2>Yedek ve ayarlar</h2>
+  <div class="kutu"><h3>Kayıtlar nerede?</h3><p>Yalnızca bu telefonun bu tarayıcısında. İnternete gönderilmez, başka telefonda görünmez.</p><p>Tarayıcı geçmişini silerseniz, telefon değişirse ya da iPhone’da sayfa bir süre açılmazsa kayıtlar kaybolabilir. Haftada bir yedek alın ve defteri hep aynı tarayıcıda açın.</p><p>Telefonu eline alan herkes bu sayfayı açabilir. Telefonunuzun ekran kilidini kullanın.</p></div>
+  <div class="kutu"><h3>Yedek</h3><p id="sonYedek"></p><div class="dugmeler"><button type="button" class="ana" id="yedekAl">Yedek indir</button><label class="dosya">Yedekten geri yükle<input type="file" id="yedekYukle" accept=".json,application/json"></label></div><p>Yedek dosyasında müşteri adları ve telefonları açık yazar. Kimseyle paylaşmayın.</p></div>
+  <div class="kutu"><h3>Yeni randevunun varsayılan süresi</h3><label>Dakika <input type="number" id="sure" min="5" max="480" step="5" inputmode="numeric"></label></div>
+  <div class="kutu"><h3>Örnek veri</h3><p>Defteri tanımak için birkaç uydurma kayıt ekler. Tek dokunuşla temizlenir.</p><button type="button" id="ornekEkle">Örnek veri ekle</button></div>
+  <div class="kutu"><h3>Tümünü sil</h3><p>Bu cihazdaki bütün defter kayıtlarını kaldırır. Geri alınamaz.</p><button type="button" class="tehlike" id="hepsiniSil">Tümünü sil</button></div></section>
+</main>
+<p class="alt">Kayıtlar yalnızca bu telefonun tarayıcısında durur.</p>
+<p class="bildirim" id="bildirim" role="status"></p>
+
+<dialog id="kayit"><form id="kayitForm" novalidate><h2 id="kayitBas"></h2>
+  <div class="talep-bilgi" id="talepBilgi" hidden></div>
+  <label>Ad<input id="fAd" maxlength="60" list="adlar" autocomplete="off"></label><datalist id="adlar"></datalist>
+  <label>Telefon <span>(isteğe bağlı)</span><input id="fTel" type="tel" maxlength="20" autocomplete="off" placeholder="05xx xxx xx xx"></label>
+  <fieldset><legend>Hizmet</legend><div class="hizmetler" id="fHizmet"></div></fieldset>
+  <div class="uc"><label>Gün<input type="date" id="fGun"></label><label>Saat<input type="time" id="fSaat" step="300"></label><label>Süre (dk)<input type="number" id="fSure" min="5" max="480" step="5" inputmode="numeric"></label></div>
+  <p class="cakisma" id="cakisma" role="alert" hidden></p>
+  <label>Not <span>(isteğe bağlı, sağlık bilgisi yazmayın)</span><input id="fNot" maxlength="200" autocomplete="off"></label>
+  <p class="hata" id="fHata" role="alert"></p>
+  <div class="dugmeler"><button type="submit" class="ana" id="fKaydet">Kaydet</button><button type="button" data-kapat>Vazgeç</button></div></form></dialog>
+<dialog id="oneri"><form id="oneriForm" novalidate><h2>Başka saat öner</h2><div class="iki"><label>Gün<input type="date" id="oGun"></label><label>Saat<input type="time" id="oSaat" step="300"></label></div><p class="cakisma" id="oCakisma" role="alert" hidden></p><p>Defterdeki saat değişmez. Müşteri kabul ederse kaydı düzenleyin.</p><p class="hata" id="oHata" role="alert"></p><div class="dugmeler"><button type="submit" class="ana">WhatsApp metnini aç</button><button type="button" data-kapat>Vazgeç</button></div></form></dialog>
+<dialog id="soru"><h2 id="soruBas"></h2><p id="soruMetin"></p><div class="dugmeler" id="soruDugme"></div></dialog>
+<script src="../js/ortak.js" defer></script><script src="defter.js" defer></script>
+</body></html>
